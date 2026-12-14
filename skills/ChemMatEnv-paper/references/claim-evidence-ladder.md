@@ -1,26 +1,15 @@
-# Claim Evidence Ladder
+# What does the evidence distinguish?
 
-Use this ladder to control claim strength.
+These familiar claim types answer different questions. A calculation, an intervention and a cross-system study convey different kinds of knowledge. Method counts say little about their independence.
 
-| Rung | Claim Type | Minimum Support |
+| Claim | Evidence to examine | An informative question |
 | --- | --- | --- |
-| 1 | Observation | A measured result under defined conditions. |
-| 2 | Comparative | Named comparator and matched conditions. |
-| 3 | Structural | The claimed feature is verified by independent characterization. |
-| 4 | Mechanistic | At least two independent evidence types, or one direct probe plus one exclusion argument. |
-| 5 | Scope | Multiple material, substrate, or condition classes tested. |
+| Observation | Trace, sample identity, protocol, uncertainty | Is the change resolved against noise or drift? |
+| Comparison | Reference, denominator and operating conditions | Would the ranking survive the same normalization? |
+| Structure | Assignment and physical state during the measurement | Is the active structure the one in the starting material? |
+| Mechanism | Predictions that diverge under a perturbation | Could a rival account explain this signature too? |
+| Transfer | Shared governing variable, independent tests | Which new setting has been tested, and what does the idea predict elsewhere? |
 
-## Promotion Rules
+In catalysis, a faster overall rate can reflect more sites or different chemistry per site. A probe that responds to the same change in surface area may reproduce the trend without separating the two. A matched site count, kinetic response or selective perturbation may change that judgment. Ask what each measurement actually resolves.
 
-- Do not move from rung 2 to rung 4 by wording alone — the gap between "better than a baseline" and "this mechanism explains it" is not a language change, it is a new evidence requirement.
-- A mechanism verb such as `drives`, `governs`, or `enables` needs rung 4 support, because these verbs assert causation and a single correlative result cannot carry it.
-- A scope phrase such as `general`, `platform`, or `broadly applicable` needs rung 5 support, because scope claims are tested by breadth, not by strength in one system.
-- If support is correlational, use `is associated with`, `is consistent with`, `suggests`, or `may reflect` — these preserve what the data actually shows and survive reviewer scrutiny.
-
-## Revision Actions
-
-- Downgrade unsupported claims.
-- Add named baselines and conditions.
-- Move broad implications to the final sentence only after evidence has earned them.
-- Mark unsolved evidence gaps in the risk register.
-
+Report a directly established finding plainly. Mark model predictions as predictions and prospective designs as possibilities. A convincing concept can survive a change in the microscopic explanation. Trace any change of interpretation through the title, abstract, introduction, figures and conclusion in the assigned work.

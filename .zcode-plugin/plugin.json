@@ -1,7 +1,7 @@
 {
   "name": "ChemMatEnv-paper",
-  "version": "0.2.0",
-  "description": "A cross-platform materials/chemistry/environment top-journal manuscript skill: story-package design, target-journal requirements, per-section playbook drafting, citation search, live literature expression audit + diction calibration, anti-AI style cleanup + zh-to-EN repair, logic repair + reverse outlining, failure-mode diagnosis, LaTeX layout fixes, and multi-round simulated review. Works with ZCode, Claude Code, Codex CLI, OpenCode, Hermes, and any tool following the Agent Skills open standard.",
+  "version": "1.0.0",
+  "description": "Scientific writing for chemistry, materials, energy and the environment. Develop an original mechanism or design idea from evidence, write a standalone abstract and an introduction of up to four paragraphs, and explore what the discovery makes possible. Includes optional literature, review and LaTeX resources.",
   "author": {
     "name": "Owen xy Zhang"
   },
@@ -14,7 +14,10 @@
     "top-journal",
     "citation-search",
     "latex-layout",
-    "ChemMatEnv-paper"
+    "ChemMatEnv-paper",
+    "abstract",
+    "introduction",
+    "scientific-writing"
   ],
   "skills": "./skills/"
 }

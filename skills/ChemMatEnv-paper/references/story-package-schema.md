@@ -1,21 +1,16 @@
-# Story Package Schema
+# Optional story notes
 
-Field definitions for the story package. The required field list and the locking rule (core problem, bottleneck, design principle, and main claims cannot change without an explicit rebuild) live in SKILL.md; this file gives each field's meaning and the red flags that signal a story is drifting from its evidence.
+A `story_package` is a compact way to remember an argument across sessions, figures or collaborators. A sentence or an annotated figure may suffice. Use any helpful fields, including these names for compatibility with existing projects.
 
-## Field Definitions
+| Field | Useful information |
+| --- | --- |
+| `core_problem` | A question with consequences for a reader's understanding or decision |
+| `specific_bottleneck` | The physical conflict, unidentified cause or missing observable |
+| `design_principle` | The choice that changes what can be controlled or measured |
+| `main_claims` | The answer and the discoveries that sustain it |
+| `evidence_map` | Where the result lives, how it was obtained, units, conditions, controls |
+| `mechanism_position` | Competing explanations and what distinguishes them |
+| `scope_limits` | Internal notes on test conditions and remaining uncertainty |
+| `target_journal_profile` | Audience, article type and verified requirements |
 
-- `core_problem`: field-level problem in application language (not "we made material X").
-- `specific_bottleneck`: the precise unresolved tradeoff, mechanism gap, or control problem this work attacks — narrow enough that the evidence can actually address it.
-- `design_principle`: how the work addresses the bottleneck; the transferable idea, not just the recipe.
-- `main_claims`: ranked claims, strongest first, so reviewers can see what is load-bearing.
-- `evidence_map`: figure/data-to-claim mapping with named baselines and conditions — claims without a mapped figure are unfounded.
-- `mechanism_position`: what is proven, what is suggested, and what must stay correlation-level (aligns with `claim-evidence-ladder.md`).
-- `scope_limits`: materials, substrates, conditions, and generality boundaries — the honest edge of what was tested.
-- `target_journal_profile`: target journal, article type, word/figure limits, and the expected contribution level at that venue.
-
-## Red Flags
-
-- A title claims scope broader than tested systems. Why: scope broader than the evidence is the most common desk-reject trigger and the hardest to defend in revision.
-- A mechanism claim lacks independent evidence. Why: a single correlative observation cannot anchor a mechanistic claim; reviewers at top journals treat this as overclaim.
-- A paragraph moves from performance to a general design rule without a bridge. Why: jumping from one result to a universal rule skips the step that would make the rule defensible, and reads as overreach.
-- The manuscript claims a field-level advance but only compares against weak or unnamed baselines. Why: the contribution level is defined by the comparator; a weak baseline inflates the advance and collapses under review.
+A prospect is especially useful when it names a new prediction or design decision. Update notes if a better interpretation emerges. Use the relevant facts directly in prose. Keep bookkeeping separate.

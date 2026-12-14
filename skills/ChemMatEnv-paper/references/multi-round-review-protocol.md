@@ -1,68 +1,19 @@
-# Multi-Round Review Protocol
+# Editorial review and revision
 
-Detail for the editor pass and three-round, three-reviewer cycle defined in SKILL.md (steps 7-9). This file covers reviewer output format, **hard subagent dispatch rules**, data isolation, and stop conditions.
+Choose the review the author requested. An opening may benefit from a single careful read. A full pre-submission exercise can use independent readers, editorial triage and successive revisions. Review depth and staffing follow the question and available tools.
 
-## Hard Subagent Dispatch Rules
+## Reading an opening
 
-**MUST dispatch real subagents for every reviewer in every round.** This is not optional:
+Read the abstract in isolation. What scientific question has an answer now? Which result changes the inference? Would a different field recognize a useful idea? Read the introduction for the missing piece of understanding, the fairness of the literature comparison and the reasoning that makes the new idea worth testing. Check the final introduction has at most four natural paragraphs. If the two sections repeat one another, give the introduction the intellectual tension and the abstract the resolution.
 
-1. **Handling editor** = one subagent (before Round 1)
-2. **Three reviewers** = three subagents per round × 3 rounds = 9 subagent calls total
-3. **Revision editor** = one subagent per round (after merging)
+## A full review when wanted
 
-**Parallel dispatch:** If your platform supports concurrent subagents, dispatch all three reviewers in parallel within each round. Reviewers are independent — they do not wait for each other.
+A handling editor can assess significance, audience and likely editorial concerns. A methods reader can test whether the evidence distinguishes candidate explanations. A field reader can reconstruct the closest precedent. A prose reader can identify where the argument becomes hard to follow. Use any combination or a different specialist suited to the paper.
 
-**Temperature:** Use nonzero temperature (0.3–0.5) for all reviewer subagents. Zero-temperature reviewers produce formulaic, sycophantic output that collapses independence.
+If the author requests the classic three rounds, one useful progression is discovery, assessment of revisions, then a final read for unresolved issues. When independent reviewers are available and authorized, give each the same version and evidence without a preferred verdict or peers' comments. Identify a single-model assessment accurately.
 
-**Input isolation — what each reviewer subagent receives:**
-- ✅ Current manuscript (same version for all three)
-- ✅ Locked story package
-- ✅ Target journal profile
-- ✅ Prior round's `review_action_matrix` (Rounds 2 & 3 only)
-- ✅ Their own agent definition file (from `agents/`)
+Resolve substantive comments against the text and evidence. A [review action matrix](review-action-matrix-schema.md) can help track a large revision. A change to the central interpretation may require updating multiple sections. Respect an audit-only request.
 
-**Input isolation — what each reviewer subagent MUST NOT receive:**
-- ❌ Other reviewers' comments from the same round
-- ❌ Your opinion, expected verdict, or leading questions
-- ❌ The editor's comments
-- ❌ Any "here's what I think the problems are" preamble
+## Response letters
 
-**Why this matters:** The value of three reviewers is NOT that they produce more text — it is that they surface objections you did not anticipate. If reviewer B sees reviewer A's comments before writing, you get three variations on the same theme, not three independent perspectives. Feeding the expected verdict ("please check if the overclaim in paragraph 3 is an issue") leaks the conclusion and collapses the review into confirmation.
-
-**If subagents are genuinely unavailable:**
-- Run each reviewer in a completely separate message/turn
-- Use nonzero temperature
-- Declare `⚠️ SUBAGENT_UNAVAILABLE: ROUND N simulated`
-- Explain what was lost (independent judgment, parallel discovery)
-- Still enforce input isolation: do not carry reviewer A's framing into reviewer B's session
-
-## Revision Editor Dispatch
-
-After merging the action matrix, dispatch a revision editor subagent (`agents/revision-editor.md`). Pass it ONLY:
-- The merged `review_action_matrix` (not individual reviewer outputs)
-- The current manuscript text
-- The story package (to prevent silent story drift)
-
-The revision editor revises and returns the updated manuscript. Then re-run quality gates.
-
-## Reviewer Output
-
-Each reviewer must provide:
-
-- overall recommendation: `accept after minor revision`, `major revision`, `reject/resubmit`, or `reject`.
-- top 3-6 issues.
-- exact manuscript locations when possible.
-- required revision action.
-- whether the issue is solvable by writing or requires new data.
-
-Why 3-6: fewer than three usually means the reviewer skipped the paper; more than six usually means the reviewer is listing every nit instead of ranking. The range forces prioritization, which is what a real editor reads first.
-
-## Stop Conditions
-
-The loop may stop after Round 3 only after:
-
-- all writing-solvable major comments are addressed.
-- evidence gaps are downgraded or listed in the risk register.
-- quality gates have passed on the final text.
-
-Why: stopping earlier leaves major comments that a real editor would send back out; stopping later yields diminishing returns because Round 3 is acceptance-risk focused, not a new discovery pass.
+For each real concern, state the answer, describe the actual change and give its location. When declining a suggestion, give the scientific reason. Distinguish proposed work from completed work. Check quotations, revised numbers, cross-references and figure labels against the version being returned.

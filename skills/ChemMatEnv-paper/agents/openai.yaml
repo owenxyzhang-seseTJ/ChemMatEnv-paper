@@ -1,0 +1,4 @@
+interface:
+  display_name: "ChemMatEnv-paper"
+  short_description: "Write the discovery in chemistry, materials and environment"
+  default_prompt: "Use $ChemMatEnv-paper to write the abstract and introduction around the scientific question, original insight and wider prospect. Use at most four introduction paragraphs."

@@ -1,10 +1,10 @@
 # Citation Search Protocol
 
-Use this protocol when the user asks to add references, find supporting citations for specific claims, or build a reference list for a materials/chemistry/environment manuscript. This is a standalone capability — not a mandatory quality gate. Run it only when the user requests it or when a claim in the draft visibly lacks cited support.
+Use this protocol when the user asks to add references, find supporting citations for specific claims, or build a reference list for a materials/chemistry/environment manuscript. Choose a search method suited to the question. A single primary source can resolve a local citation issue.
 
 ## Journal Scope
 
-Default: materials/chemistry/environment top journals. The scope can be narrowed by the user.
+Search for the strongest relevant evidence across journals and years. The following venues can provide starting points.
 
 | Family | Representative Journals | Publisher |
 |---|---|---|
@@ -21,7 +21,7 @@ Do not cite a paper merely because its title is related. Check the abstract or p
 
 ### 1. Segment the Text
 
-Split the user's text into citable segments at paragraph boundaries. For paragraphs with multiple claims, split at sentence boundaries. Assign stable IDs (S001, S002…). Skip section headings and connective sentences. If >10 segments, use batch mode: process in groups of 5-10.
+Split the user's text into citable segments at paragraph boundaries. For paragraphs with multiple claims, split at sentence boundaries. Assign stable IDs (S001, S002…). Skip section headings and connective sentences. Batch related claims when helpful.
 
 ### 2. Parse Each Segment into a Searchable Claim
 
@@ -39,11 +39,11 @@ Use this framework adapted from the nature-citation search strategy:
 - **Synonym**: alternate names, abbreviations, IUPAC-to-common mappings
 - **Broad**: field-context query when no direct match appears
 
-For materials/chemistry/environment, include material class, synthesis method, characterization technique, or property metric in the query as appropriate. Do not use overly long queries — prefer precision over volume (target 3-8 candidates per claim).
+For materials/chemistry/environment, include material class, synthesis method, characterization technique, or property metric in the query as appropriate. Do not use overly long queries — prefer precision over volume.
 
 ### 4. Search
 
-Live web search via Crossref API, publisher pages, Google Scholar, or PubMed (for environmental health topics). Prefer publisher pages and structured metadata over secondary databases. Record search date for date-sensitive claims.
+Check the supplied sources and search as needed via Crossref, publisher pages, scholarly indexes or PubMed for relevant health topics. Prefer publisher pages and structured metadata over secondary databases. Record search date for date-sensitive claims.
 
 ### 5. Evaluate Support (Conservative 5-Level Scale)
 
@@ -59,11 +59,12 @@ Never present a metadata-only candidate as support. Do not cite a review as prim
 
 ### 6. Export
 
-Default: one `.enw` (EndNote tagged) file. Optional: `.ris` or `.rdf` (Zotero). Sort by segment ID. Do not invent missing bibliographic fields — mark them as `[not found]`.
+When an export is wanted, options include `.enw` (EndNote tagged), `.ris` and `.rdf` (Zotero). Sort by segment ID. Do not invent missing bibliographic fields — mark them as `[not found]`.
 
 ### 7. Report
 
-Standard output template:
+Possible fields for a search report, separate from the manuscript
+
 1. **HTML browser path first** (if visualization was generated)
 2. **Scope**: which journal families and date range were searched
 3. **Segment-to-reference mapping**: S001 → candidate papers with support grade and reasoning
